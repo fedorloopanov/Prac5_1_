@@ -1,0 +1,224 @@
+openapi: 3.0.3
+info:
+  title: Viking Demo API
+  version: 1.2.1
+  description: REST API для работы с викингами, массовой генерации и лямбда-операций по Stream API.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/vikings:
+    get:
+      tags: [Vikings]
+      summary: Получить список всех викингов
+      responses:
+        '200':
+          description: Список успешно получен
+    post:
+      tags: [Vikings]
+      summary: Добавить конкретного викинга
+      responses:
+        '201':
+          description: Викинг создан и добавлен в GUI-таблицу
+        '400':
+          description: Некорректные данные
+  /api/vikings/{id}:
+    put:
+      tags: [Vikings]
+      summary: Полностью перезаписать параметры конкретного викинга
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+      responses:
+        '200':
+          description: Викинг обновлён и строка обновлена в GUI
+        '400':
+          description: Некорректные данные
+        '404':
+          description: Викинг не найден
+    delete:
+      tags: [Vikings]
+      summary: Удалить конкретного викинга
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+      responses:
+        '204':
+          description: Викинг удалён из сервиса и GUI-таблицы
+        '404':
+          description: Викинг не найден
+  /api/vikings/generate/{count}:
+    post:
+      tags: [Vikings]
+      summary: Массово сгенерировать случайных викингов
+      description: Метод вызывается пользователем и создаёт count случайных викингов через фабрику и лямбда-операции.
+      parameters:
+        - name: count
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '201':
+          description: Викинги сгенерированы и добавлены в GUI-таблицу
+        '400':
+          description: Некорректное количество
+  /api/vikings/lambda/report:
+    get:
+      tags: [Lambda operations]
+      summary: Получить общий отчёт по лямбда-операциям
+      responses:
+        '200':
+          description: Отчёт успешно построен
+  /api/vikings/lambda/count/age-greater-than:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов старше указанного возраста
+      parameters:
+        - name: age
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/count/age-less-than:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов младше указанного возраста
+      parameters:
+        - name: age
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/count/age-in-range:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов в возрастном диапазоне
+      parameters:
+        - name: minAge
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: maxAge
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/count/age-outside-range:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов вне возрастного диапазона
+      parameters:
+        - name: minAge
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: maxAge
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/count/appearance:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов по форме бороды и цвету волос одновременно
+      parameters:
+        - name: beardStyle
+          in: query
+          required: true
+          schema:
+            type: string
+            example: Long
+        - name: hairColor
+          in: query
+          required: true
+          schema:
+            type: string
+            example: Red
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/count/axes:
+    get:
+      tags: [Lambda operations]
+      summary: Посчитать викингов, имеющих один или два топора
+      responses:
+        '200':
+          description: Количество найдено
+  /api/vikings/lambda/screen/random-taller-than:
+    get:
+      tags: [Lambda operations]
+      summary: Получить случайного викинга выше указанного роста
+      parameters:
+        - name: minHeight
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 180
+      responses:
+        '200':
+          description: Викинг найден
+        '404':
+          description: Подходящий викинг не найден
+  /api/vikings/lambda/screen/legendary-equipment:
+    get:
+      tags: [Lambda operations]
+      summary: Получить всех викингов с легендарным снаряжением
+      responses:
+        '200':
+          description: Список успешно построен
+  /api/vikings/lambda/screen/red-bearded-sorted:
+    get:
+      tags: [Lambda operations]
+      summary: Получить рыжебородых викингов, отсортированных по возрасту
+      responses:
+        '200':
+          description: Список успешно построен
+  /api/vikings/lambda/ids:
+    get:
+      tags: [Lambda operations]
+      summary: Получить массив Integer с ID созданных викингов
+      responses:
+        '200':
+          description: Массив ID успешно получен
+  /api/vikings/lambda/ids/max:
+    get:
+      tags: [Lambda operations]
+      summary: Найти максимальный ID в массиве Integer с ID созданных викингов
+      responses:
+        '200':
+          description: Максимальный ID найден
+        '204':
+          description: Массив пустой или содержит только null
+  /api/vikings/lambda/ids/even:
+    get:
+      tags: [Lambda operations]
+      summary: Получить все чётные ID из массива Integer с ID созданных викингов
+      responses:
+        '200':
+          description: Список чётных ID построен
